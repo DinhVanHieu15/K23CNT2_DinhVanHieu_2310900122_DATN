@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /gioi-thieu
+Allow: /tuyen-sinh
+Allow: /nganh-hoc
+Allow: /hoc-phi-hoc-bong
+Allow: /tin-tuc
+Allow: /dang-ky-xet-tuyen
+Allow: /chat
+Disallow: /dashboard/
+Disallow: /portal/
+Disallow: /api/
+
+Sitemap: http://localhost:3000/sitemap.xml

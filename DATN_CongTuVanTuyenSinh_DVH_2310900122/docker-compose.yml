@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # MySQL Server 8.0
+  mysql:
+    image: mysql:8.0
+    container_name: uniad_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 15082005@h
+      MYSQL_DATABASE: uniad_datndvh
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./uniad_datndvh.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - uniad_network
+
+  # Redis Cache & Queue
+  redis:
+    image: redis:7-alpine
+    container_name: uniad_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - uniad_network
+
+  # UniAd AI Application (Node.js API + Static Client)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uniad_app
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      DATABASE_URL: mysql://root:15082005%40h@mysql:3306/uniad_datndvh
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: 15082005@h
+      MYSQL_DATABASE: uniad_datndvh
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: 785d774e40e69b59e35bb3a2e7cfa5eb0613271bc848daef8789547d8ff267e8
+      JWT_REFRESH_SECRET: e09fa77f76901844ef1a01fb4a6cfa3f2a8ef6420509a2503a74ef4e4b50c90c
+      SESSION_SECRET: a1e1d08779b33a2feea9ec7843818e612cb71cf6ce1238680e90c889f07a44f9
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:5173
+    ports:
+      - "3000:3000"
+    networks:
+      - uniad_network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  uniad_network:
+    driver: bridge

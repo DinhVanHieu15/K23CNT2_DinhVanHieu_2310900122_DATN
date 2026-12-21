@@ -1,0 +1,47 @@
+{
+  "name": "uniad-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "db:backup": "tsx scripts/backup-db.ts",
+    "db:restore": "tsx scripts/restore-db.ts",
+    "db:migrate": "tsx scripts/run-migration.ts",
+    "test:admissions": "tsx tests/test-admissions-api.ts",
+    "test:auth": "tsx tests/test-auth-mysql.ts",
+    "test:chat": "tsx tests/test-chat-rag.ts",
+    "test:contract": "tsx tests/test-admin-contract.ts",
+    "test:oauth": "tsx tests/test-oauth-sms-auth.ts",
+    "test:security": "tsx tests/test-security.ts",
+    "test": "tsx tests/test-admissions-api.ts && tsx tests/test-auth-mysql.ts && tsx tests/test-oauth-sms-auth.ts && tsx tests/test-chat-rag.ts && tsx tests/test-admin-contract.ts && tsx tests/test-security.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.24.0",
+    "argon2": "^0.41.1",
+    "axios": "^1.20.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.4.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.0.10",
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.13.3",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.13",
+    "typescript": "~6.0.2"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "uniad-ai",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "server": "npm --prefix backend run start",
+    "server:dev": "npm --prefix backend run dev",
+    "client:dev": "npm --prefix frontend run dev",
+    "start": "npm --prefix backend run start",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "test:admissions": "npm --prefix backend run test:admissions",
+    "test:auth": "npm --prefix backend run test:auth",
+    "test:chat": "npm --prefix backend run test:chat",
+    "test:contract": "npm --prefix backend run test:contract",
+    "test:oauth": "npm --prefix backend run test:oauth",
+    "test:security": "npm --prefix backend run test:security",
+    "test:ai": "ai_service\\venv\\Scripts\\python ai_service/test_rag.py",
+    "test:eval": "ai_service\\venv\\Scripts\\python ai_service/test_evaluation.py",
+    "ai:dev": "ai_service\\venv\\Scripts\\uvicorn ai_service.app.main:app --port 8000 --reload",
+    "db:backup": "npm --prefix backend run db:backup",
+    "db:restore": "npm --prefix backend run db:restore",
+    "test": "npm --prefix backend test && npm run test:ai"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}
